@@ -103,7 +103,7 @@ const Navigation = () => {
                   </Link>
                 ) : (
                   <Link
-                    to="http://127.0.0.1:8000/user"
+                    to="http://127.0.0.1:8000/dashboard"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
                     <User className="h-5 w-5" />

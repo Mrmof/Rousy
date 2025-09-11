@@ -18,6 +18,8 @@ class OrderController extends Controller
             'amount' => $request->amount,
             'status' => 'pending',
             'items' => json_encode($request->items),
+            'deliveryStatus' => 'processing',
+            'estimatedDate' => null
         ]);
 
         // Call Paystack API
@@ -30,7 +32,12 @@ class OrderController extends Controller
 
         $data = $response->json();
 
-
+        // mail of order
+            // Mail::raw("Your order has been placed. Order ID: {$order->id}", function ($message) use ($request) {
+            //     $message->to($request->email)
+            //         ->subject('Order Placed Successfully')
+            //         ->from(config('mail.from.address'), config('mail.from.name'));
+            // });
         // Save reference if available
         if (isset($data['data']['reference'])) {
             $order->update([
@@ -88,6 +95,6 @@ class OrderController extends Controller
         $order->save();
 
         // return redirect('/payment-status?status=' . $order->status);
-        return redirect('/admin?status=' . $order->status); //for testing, change to user part later
+        return redirect('http://127.0.0.1:8080/cart?status=' . $order->status); //for testing, change to user part later
     }
 }

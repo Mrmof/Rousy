@@ -16,6 +16,8 @@ return new class extends Migration {
             $table->decimal('amount', 12, 2); // better for money
             $table->string('status')->default('pending');
             $table->json('items');
+            $table->string('deliveryStatus')->nullable();
+            $table->string('estimatedDate')->nullable();
             $table->string('reference')->nullable(); // Paystack reference
             $table->timestamps();
         });

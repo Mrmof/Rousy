@@ -30,6 +30,7 @@ class UserController extends Controller
             'email_verified_at' => now(),
             'status' => 'active'
         ]);
+        //send welcome mail
 
         return response()->json(['message' => 'User registered successfully', 'user' => $user], 201);
     }
@@ -56,7 +57,7 @@ class UserController extends Controller
             if ($user) {
                 if ($request->input('password') === $user->password) {
                     session(['user_id' => $user->id]);
-                    return response()->json(['message' => 'User signed in successfully', 'user' => $user, 'role' => 'user'], 200);
+                    return response()->json(['message' => 'User signed in successfully', 'user' => $user, 'role' => 'user', 'session_id' => session('user_id')], 200);
                 }
             }
         }

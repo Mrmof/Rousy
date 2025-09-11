@@ -14,6 +14,8 @@ class OrderModel extends Model
         'status',
         'items',
         'reference',
+        'deliveryStatus',
+        'estimatedDate'
     ];
 
 }

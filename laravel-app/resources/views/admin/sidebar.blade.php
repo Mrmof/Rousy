@@ -20,7 +20,9 @@
                 </h4>
                 {{-- <p class="text-white">
                     @php
-                    echo session('admin_id')
+                    // echo session()->getId();
+                    echo session('user_id');
+                    echo session('admin_id');
                 @endphp
                 </p> --}}
                 
@@ -91,7 +93,7 @@
     <div class="sidenav-footer mx-3 ">
         
         
-        <a class="btn btn-danger btn-sm mb-0 w-100"
-            href=""> <i class="icofont-logout fs-4"></i> Logout</a>
+        {{-- <a class="btn btn-danger btn-sm mb-0 w-100"
+            href=""> <i class="icofont-logout fs-4"></i> Logout</a> --}}
     </div>
 </aside>

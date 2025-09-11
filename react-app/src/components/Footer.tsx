@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Facebook, 
-  Twitter, 
-  Instagram, 
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Facebook,
+  Twitter,
+  Instagram,
   Linkedin,
   Youtube,
   Send,
@@ -24,14 +24,14 @@ const Footer = () => {
   const [email, setEmail] = useState("");
   const [showTerms, setShowTerms] = useState(false);
   const [showPrivacy, setShowPrivacy] = useState(false);
-  
-  const handleNewsletterSubmit = (e) => {
-    if (e && e.preventDefault) e.preventDefault();
-    if (email) {
-      toast.success("🎉 Welcome! Check your email for 10% off code");
-      setEmail("");
-    }
-  };
+
+  // const handleNewsletterSubmit = (e) => {
+  //   if (e && e.preventDefault) e.preventDefault();
+  //   if (email) {
+  //     toast.success("🎉 Welcome! Check your email for 10% off code");
+  //     setEmail("");
+  //   }
+  // };
 
   const handleTermsClick = (e) => {
     e.preventDefault();
@@ -43,14 +43,14 @@ const Footer = () => {
     setShowPrivacy(true);
   };
 
-const footerLinks = {
-  products: [
-    { name: "Stem Cell & detox", path: "/shop?category=Stem-Cell-%26-detox" },
-    { name: "Natural Supplements", path: "/shop?category=Natural-Supplements" },
-    { name: "Herbal Coffee", path: "/shop?category=Herbal-Coffee" },
-    { name: "Toothpaste", path: "/shop?category=Toothpaste" },
-    { name: "Combo Packs", path: "/shop?category=Combo-Packs" },
-  ],
+  const footerLinks = {
+    products: [
+      { name: "Stem Cell & detox", path: "/shop?category=Stem-Cell-%26-detox" },
+      { name: "Natural Supplements", path: "/shop?category=Natural-Supplements" },
+      { name: "Herbal Coffee", path: "/shop?category=Herbal-Coffee" },
+      { name: "Toothpaste", path: "/shop?category=Toothpaste" },
+      { name: "Combo Packs", path: "/shop?category=Combo-Packs" },
+    ],
 
     company: [
       { name: "About Us", path: "/about" },
@@ -74,6 +74,34 @@ const footerLinks = {
     { icon: Youtube, href: "#", label: "YouTube", color: "hover:text-red-500" }
   ];
 
+const handleNewsletterSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000/api/newsletter", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ email }),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      alert("Subscribed successfully ✅");
+      setEmail("");
+    } else {
+      alert("Subscription failed ❌: " + (data.message || "Unknown error"));
+    }
+  } catch (err) {
+    console.error("Error:", err);
+    alert("Something went wrong ❌");
+  }
+};
+
+
   return (
     <>
       <footer className="bg-gradient-to-br from-background to-secondary/50 border-t border-border">
@@ -85,17 +113,17 @@ const footerLinks = {
                 <Zap className="h-4 w-4 sm:h-6 sm:w-6" />
                 <span className="text-sm sm:text-lg font-semibold">Join Our Wellness Community</span>
               </div>
-              
+
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold font-sora">
                 Get <span className="text-gradient-primary">10% Off</span> Your First Order
               </h3>
-              
+
               <p className="text-xs sm:text-sm lg:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-                Subscribe to our newsletter for exclusive health tips, product launches, 
+                Subscribe to our newsletter for exclusive health tips, product launches,
                 and special offers from Rosy Herbal Care.
               </p>
 
-              <div onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-md mx-auto px-4 sm:px-0">
+              {/* <div onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-md mx-auto px-4 sm:px-0">
                 <Input
                   type="email"
                   placeholder="Enter your email address"
@@ -108,7 +136,26 @@ const footerLinks = {
                   Subscribe
                   <Send className="ml-2 h-3 w-3 sm:h-4 sm:w-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </div>
+              </div> */}
+              <form
+                onSubmit={handleNewsletterSubmit}
+                className="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-md mx-auto px-4 sm:px-0"
+              >
+                <Input
+                  type="email"
+                  placeholder="Enter your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-background/50 backdrop-blur-sm border-primary/20 focus:border-primary h-10 sm:h-11 text-sm"
+                  required
+                />
+                <Button type="submit" className="btn-neon group h-10 sm:h-11 text-sm">
+                  Subscribe
+                  <Send className="ml-2 h-3 w-3 sm:h-4 sm:w-4 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </form>
+              
+
 
               <p className="text-xs text-muted-foreground">
                 No spam, just wellness. Unsubscribe anytime.
@@ -124,10 +171,10 @@ const footerLinks = {
             <div className="lg:col-span-2 space-y-4 sm:space-y-6">
               <div className="flex items-center space-x-2">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-primary rounded-2xl flex items-center justify-center">
-                 <Leaf 
-  className="h-4 w-4 md:h-6 md:w-6" 
-  style={{ color: 'hsl(145, 92%, 91%)' }}
-/>
+                  <Leaf
+                    className="h-4 w-4 md:h-6 md:w-6"
+                    style={{ color: 'hsl(145, 92%, 91%)' }}
+                  />
                 </div>
                 <div>
                   <h3 className="font-sora font-bold text-lg sm:text-xl text-gradient-primary">
@@ -138,8 +185,8 @@ const footerLinks = {
               </div>
 
               <p className="text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed">
-                Leading provider of premium herbal wellness solutions, trusted by healthcare 
-                professionals and loved by customers across East Africa. We combine traditional 
+                Leading provider of premium herbal wellness solutions, trusted by healthcare
+                professionals and loved by customers across East Africa. We combine traditional
                 wisdom with modern science.
               </p>
 
@@ -180,8 +227,8 @@ const footerLinks = {
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.products.map((link) => (
                   <li key={link.name}>
-                    <a 
-                      href={link.path} 
+                    <a
+                      href={link.path}
                       className="text-muted-foreground hover:text-primary transition-smooth text-xs sm:text-sm group flex items-center gap-2"
                     >
                       <span className="break-words">{link.name}</span>
@@ -197,8 +244,8 @@ const footerLinks = {
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.company.map((link) => (
                   <li key={link.name}>
-                    <a 
-                      href={link.path} 
+                    <a
+                      href={link.path}
                       className="text-muted-foreground hover:text-primary transition-smooth text-xs sm:text-sm"
                     >
                       {link.name}
@@ -213,8 +260,8 @@ const footerLinks = {
               <ul className="space-y-2 sm:space-y-3">
                 {footerLinks.support.map((link) => (
                   <li key={link.name}>
-                    <a 
-                      href={link.path} 
+                    <a
+                      href={link.path}
                       className="text-muted-foreground hover:text-primary transition-smooth text-xs sm:text-sm"
                     >
                       {link.name}
@@ -235,12 +282,12 @@ const footerLinks = {
                 <Heart className="h-3 w-3 sm:h-4 sm:w-4 text-primary" />
                 <span>in Kenya</span>
               </div>
-              
+
               <div className="flex gap-4 sm:gap-6">
                 {footerLinks.legal.map((link) => (
                   <button
                     key={link.name}
-                    onClick={link.onClick || (() => {})}
+                    onClick={link.onClick || (() => { })}
                     className="text-xs sm:text-sm text-muted-foreground hover:text-primary transition-smooth cursor-pointer"
                   >
                     {link.name}
@@ -416,7 +463,7 @@ const footerLinks = {
             {/* Modal Footer */}
             <div className="p-4 sm:p-6 border-t border-border bg-secondary/30">
               <div className="flex justify-end">
-                <Button 
+                <Button
                   onClick={() => setShowTerms(false)}
                   className="px-4 sm:px-6 h-8 sm:h-10 text-sm"
                 >
@@ -564,7 +611,7 @@ const footerLinks = {
             {/* Modal Footer */}
             <div className="p-4 sm:p-6 border-t border-border bg-secondary/30">
               <div className="flex justify-end">
-                <Button 
+                <Button
                   onClick={() => setShowPrivacy(false)}
                   className="px-4 sm:px-6 h-8 sm:h-10 text-sm"
                 >

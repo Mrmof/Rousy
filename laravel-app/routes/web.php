@@ -31,10 +31,14 @@ Route::post('/admin/products/edit/{product_id}', [ProductController::class, 'edi
 
 
 
+Route::post('/signin', [UserController::class, 'signin']);
+Route::get('/csrf-token', function () {
+    return response()->json(['csrf_token' => csrf_token()]);
+});
 
 
 Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard.index');
-Route::get('/dashboard/orders', [Dashboard::class, 'orders'])->name('dashboard.orders');
+// Route::get('/dashboard/orders', [Dashboard::class, 'orders'])->name('dashboard.orders');
 Route::get('/dashboard/inbox', [Dashboard::class, 'inbox'])->name('dashboard.inbox');
 Route::get('/dashboard/pending_review', [Dashboard::class, 'pending_review'])->name('dashboard.pending_review');
 Route::get('/dashboard/pending_review_details', [Dashboard::class, 'pending_review_details'])->name('dashboard.pending_review_details');

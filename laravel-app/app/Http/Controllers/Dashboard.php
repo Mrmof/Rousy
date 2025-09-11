@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\OrderModel;
 use Illuminate\Http\Request;
 
 class Dashboard extends Controller
@@ -13,13 +13,13 @@ class Dashboard extends Controller
     ];
     public function index()
     {
-        return view('dashboard.index');
+        $user_id = session('user_id');
+        
+        $orders = OrderModel::where('user_id', $user_id)->get();
+        return view('dashboard.index', ['info' => $this->info, 'orders' => $orders]);
     }
 
-    public function orders()
-    {
-        return view('dashboard.orders', ['info' => $this->info]);
-    }
+    
     public function inbox()
     {
         return view('dashboard.inbox', ['info' => $this->info]);
